@@ -1,0 +1,121 @@
+{
+  "hoses": {
+    "H": {
+      "label": "blue"
+    },
+    "J": {
+      "label": "blue"
+    }
+  },
+  "topology": {
+    "before": {
+      "a": "H",
+      "b": "H"
+    },
+    "during": {
+      "a": "H",
+      "b": "J"
+    },
+    "after": {
+      "a": "H",
+      "b": "H"
+    }
+  },
+  "requests": {
+    "short": {
+      "ends": [
+        "a"
+      ],
+      "duration": 2
+    },
+    "transfer": {
+      "ends": [
+        "a",
+        "b"
+      ],
+      "duration": 4
+    }
+  },
+  "messages": [
+    {
+      "end": "a",
+      "session": "r",
+      "mount": 1,
+      "span": [
+        1,
+        5
+      ],
+      "steady": true
+    },
+    {
+      "end": "b",
+      "session": "r",
+      "mount": 2,
+      "span": [
+        1,
+        5
+      ],
+      "steady": true
+    },
+    {
+      "end": "b",
+      "session": "s",
+      "mount": 3,
+      "span": [
+        3,
+        7
+      ],
+      "steady": true
+    },
+    {
+      "end": "a",
+      "session": "s",
+      "mount": 1,
+      "span": [
+        3,
+        7
+      ],
+      "steady": true
+    }
+  ],
+  "events": [
+    [
+      "test",
+      "r"
+    ],
+    [
+      "reconnect",
+      "b"
+    ],
+    [
+      "claim",
+      "transfer",
+      "r"
+    ],
+    [
+      "readSerial",
+      "b",
+      "J",
+      2
+    ],
+    [
+      "move",
+      "b",
+      "H",
+      3
+    ],
+    [
+      "test",
+      "s"
+    ],
+    [
+      "claim",
+      "transfer",
+      "s"
+    ],
+    [
+      "query",
+      "r"
+    ]
+  ]
+}
